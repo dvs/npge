@@ -791,7 +791,8 @@ luabind::scope register_fragment_collection(const char* name) {
 extern "C" int init_model_lua(lua_State* L) {
     using namespace luabind;
     using namespace npge;
-    open(L);
+    // Note: luabind::open(L) is called in init_util_lua.
+    // Calling it again resets the class registry in newer luabind.
     module(L) [
         register_sequence(),
         register_dummy_sequence(),

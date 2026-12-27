@@ -862,7 +862,8 @@ static luabind::scope register_meta() {
 extern "C" int init_algo_lua(lua_State* L) {
     using namespace luabind;
     using namespace npge;
-    luabind::open(L);
+    // Note: luabind::open(L) is called in init_util_lua.
+    // Calling it again resets the class registry in newer luabind.
     module(L) [
         register_processor(),
         register_luaprocessor(),
