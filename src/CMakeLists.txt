@@ -59,6 +59,7 @@ endif()
 include_directories(${LUAIMPL_INCLUDE})
 
 find_package(Luabind REQUIRED)
+add_definitions(-DLUABIND_USE_CXX11)
 include_directories(${LUABIND_INCLUDE_DIRS})
 
 configure_file(${CMAKE_CURRENT_SOURCE_DIR}/config.hpp.in

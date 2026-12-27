@@ -1,6 +1,14 @@
 cmake_minimum_required(VERSION 2.6)
 project(NPG-explorer)
 
+# Limit the language standard to C++14.
+# Newer compilers default to C++17, where noexcept is part of the function type.
+# The old luabind/Boost.FunctionTypes cannot handle member function pointers
+# with noexcept (e.g. std::map::empty/clear/size), which causes compile errors.
+# C++14 is supported by both Debian 9 (GCC 6, CMake 3.7) and Debian 13.
+set(CMAKE_CXX_STANDARD 14)
+set(CMAKE_CXX_STANDARD_REQUIRED OFF)
+
 enable_testing()
 
 set(VERSION_MAJOR 0)
