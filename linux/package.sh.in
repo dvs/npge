@@ -2,6 +2,12 @@
 
 set -xue
 
+set +u
+if [ -z "$BUILD_GUI" ] ; then
+    BUILD_GUI=1
+fi
+set -u
+
 rm -fr npge-${VERSION}
 mkdir npge-${VERSION}
 
@@ -59,10 +65,15 @@ cp \
     npge-${VERSION}/genomes.tsv
 
 cp ${PROJECT_BINARY_DIR}/src/tool/npge \
-    ${PROJECT_BINARY_DIR}/src/gui/qnpge \
     npge-${VERSION}
 
-EXES="blastn makeblastdb npge qnpge"
+EXES="blastn makeblastdb npge"
+if [ "$BUILD_GUI" != "0" ] ; then
+    cp ${PROJECT_BINARY_DIR}/src/gui/qnpge \
+        npge-${VERSION}
+    EXES="$EXES qnpge"
+fi
+
 cd npge-${VERSION}
 strip $EXES
 # UPX from Debian Squeeze spoils these files

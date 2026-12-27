@@ -14,9 +14,15 @@ npge_src=$LINUXPATH/../
 
 $npge_src/src/init_lua-npge.sh
 
+BUILD_GUI=${BUILD_GUI:-1}
+
 mkdir -p npge-build-linux
 cd npge-build-linux
-cmake -DNPGE_STATIC_LINUX:BOOL=1 -DCMAKE_BUILD_TYPE=Release \
+
+# don't build static binary (due to error with modern glibc): -DNPGE_STATIC_LINUX:BOOL=1
+
+cmake -DCMAKE_BUILD_TYPE=Release \
+    -DBUILD_GUI=$BUILD_GUI \
     -DBLAST_PLUS=1 -DNPGE_LUA_CMD=luajit $npge_src
 make VERBOSE=1
 
