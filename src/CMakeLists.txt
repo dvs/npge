@@ -1,10 +1,11 @@
 set(CMAKE_MODULE_PATH
     ${CMAKE_MODULE_PATH};${CMAKE_CURRENT_SOURCE_DIR})
 
-if (${NPGE_STATIC_LINUX})
-    set(CMAKE_FIND_LIBRARY_SUFFIXES ".a;.so")
-    set(CMAKE_EXE_LINKER_FLAGS
-        "-static-libgcc -static-libstdc++")
+if (NPGE_STATIC_LINUX)
+    set(CMAKE_FIND_LIBRARY_SUFFIXES ".a")
+    set(CMAKE_EXE_LINKER_FLAGS "${CMAKE_EXE_LINKER_FLAGS} -static")
+    set(CMAKE_LINK_SEARCH_START_STATIC TRUE)
+    set(CMAKE_LINK_SEARCH_END_STATIC TRUE)
 endif ()
 
 include_directories(.)
@@ -104,6 +105,11 @@ subdirs(tool)
 
 FIND_PACKAGE(Qt4)
 option(BUILD_GUI "Build graphical user interface" ${QT4_FOUND})
+if (NPGE_STATIC_LINUX AND BUILD_GUI)
+    message(FATAL_ERROR
+        "NPGE_STATIC_LINUX and BUILD_GUI are mutually exclusive: "
+        "Qt4 has no static libraries")
+endif()
 if(BUILD_GUI)
     subdirs(gui)
 endif()

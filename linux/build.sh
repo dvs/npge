@@ -19,9 +19,13 @@ BUILD_GUI=${BUILD_GUI:-1}
 mkdir -p npge-build-linux
 cd npge-build-linux
 
-# don't build static binary (due to error with modern glibc): -DNPGE_STATIC_LINUX:BOOL=1
+STATIC_OPT=-DNPGE_STATIC_LINUX:BOOL=1
+if [[ $BUILD_GUI = 1 ]] ; then
+    # in Debian Qt library has no static libraries
+    STATIC_OPT=
+fi
 
-cmake -DCMAKE_BUILD_TYPE=Release \
+cmake $STATIC_OPT -DCMAKE_BUILD_TYPE=Release \
     -DBUILD_GUI=$BUILD_GUI \
     -DBLAST_PLUS=1 -DNPGE_LUA_CMD=luajit $npge_src
 make VERBOSE=1
