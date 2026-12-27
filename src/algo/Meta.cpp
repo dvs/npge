@@ -96,6 +96,10 @@ Meta::Meta():
 }
 
 Meta::~Meta() {
+    // Close Lua state before destroying options and other members.
+    // Lua may hold Processor objects whose destructors call
+    // Processor::go() -> Meta::get_opt().
+    impl_->l_.reset();
     delete impl_->placeholder_processor_;
     delete impl_;
 }
